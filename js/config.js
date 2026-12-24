@@ -7,7 +7,7 @@ window.PHONG404_CONFIG = {
   // 1. CÁC LIÊN KẾT CHÍNH
   LINKS: {
     mainWebsite: "vennelwyn-del.github.io/baoungdoinhau",
-    ggaiPlay: "",
+    ggaiPlay: "https://aistudio.google.com/app/prompts?state=%7B%22ids%22:%5B%221PBci5fC0xRP5nDC7u5bzvg7Mpg6yhDcP%22%5D,%22action%22:%22open%22,%22userId%22:%22114854970864132339618%22,%22resourceKeys%22:%7B%7D%7D&usp=sharing",
     community: ""
   },
 
