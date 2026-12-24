@@ -26,7 +26,7 @@ window.PHONG404_CONFIG = {
 
   // 3. HÌNH ẢNH
   IMAGES: {
-    heroBanner: "assets/hero-banner.png",
+    heroBanner: "assets/bg.png",
     characters: {
       ha_vy: "assets/npc1.png",
       minh_thu: "assets/npc2.png",
