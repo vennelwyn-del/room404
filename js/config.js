@@ -6,8 +6,8 @@
 window.PHONG404_CONFIG = {
   // 1. CÁC LIÊN KẾT CHÍNH
   LINKS: {
-    mainWebsite: "https://vennelwyn-del.github.io/The-Showrunner-rz/",
-    ggaiPlay: "https://gemini.google.com/",
+    mainWebsite: "vennelwyn-del.github.io/baoungdoinhau",
+    ggaiPlay: "",
     community: ""
   },
 
@@ -26,51 +26,37 @@ window.PHONG404_CONFIG = {
 
   // 3. HÌNH ẢNH
   IMAGES: {
-    heroBanner: "",
+    heroBanner: "assets/hero-banner.png",
     characters: {
-      ha_vy: "",
-      minh_thu: "",
-      phuong_linh: "",
-      khanh_chi: "",
-      bao_anh: "",
-      minh_khue: "",
-      ha_my: "",
-      thao_nguyen: "",
-      minh_khoi: "",
-      gia_luat: "",
-      duc_anh: "",
-      hoang_nam: "",
-      nhat_minh: "",
-      quoc_khanh: "",
-      ong_hung: "",
-      bac_tam: "",
-      hoang_yen: "",
-      co_hanh_anh_bao: ""
+      ha_vy: "assets/npc1.png",
+      minh_thu: "assets/npc2.png",
+      phuong_linh: "assets/npc3.png",
+      khanh_chi: "assets/npc4.png",
+      bao_anh: "assets/npc5.png",
+      minh_khue: "assets/npc6.png",
+      ha_my: "assets/npc7.png",
+      thao_nguyen: "assets/npc8.png",
+      minh_khoi: "assets/npc9.png",
+      gia_luat: "assets/npc10.png",
+      duc_anh: "assets/npc11.png",
+      hoang_nam: "assets/npc12.png",
+      nhat_minh: "assets/npc13.png",
+      quoc_khanh: "assets/npc14.png",
+      ong_hung: "assets/npc15.png",
+      bac_tam: "assets/npc16.png",
+      hoang_yen: "assets/npc17.png",
+      co_hanh_anh_bao: "assets/npc18.png"
     }
   },
 
   // 4. NHẠC NỀN / ÂM THANH MÔI TRƯỜNG (3 KÊNH)
   AUDIO_CHANNELS: [
     {
-      id: "wind_dorm",
+      id: "From Rotting Fantasylands",
       freq: "CH-01",
-      title: "Gió Mùa & Mưa Phùn",
-      subtitle: "Tiếng gió lạnh tầng 4 & mưa đêm Hà Nội ngoài khung cửa sổ",
-      url: ""
-    },
-    {
-      id: "noel_404",
-      freq: "CH-02",
-      title: "Phòng 404 · 22:05",
-      subtitle: "Không khí đêm Noel tĩnh lặng trước giờ giới nghiêm",
-      url: ""
-    },
-    {
-      id: "corridor_a",
-      freq: "CH-03",
-      title: "Hành Lang & Thang Máy",
-      subtitle: "Tiếng tĩnh sâu dãy hành lang vắng và giọt nước Khu A",
-      url: ""
+      title: "In Aisles",
+      subtitle: "Nero's Day at Disneyland",
+      url: "assets/audio1.mp3"
     }
   ],
 
