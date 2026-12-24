@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070c0b" />
+  <meta name="description" content="Phòng 404 — Ký túc xá tầng 4, đêm Noel 24/12. Website giới thiệu bối cảnh, mô phỏng 3D và nhóm chat trực tuyến cho trải nghiệm nhập vai trên GGAI." />
+  <title>PHÒNG 404 // Ký Túc Xá Tầng 4 · Đêm Noel 24/12</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/extras.css" />
+</head>
+<body class="theme-exit">
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- ================= CỔNG CHÀO 3D: THANG MÁY TẦNG 4 (TÙY CHỌN BẬT/TẮT TRONG CONFIG) ================= -->
+  <div class="elevator-gate" id="elevator-gate" hidden aria-label="Trải nghiệm Thang máy Tầng 4">
+    <canvas id="elevator3d-canvas"></canvas>
+    <div class="gate-overlay">
+      <div class="gate-top">
+        <span class="hud-chip">TÒA GIẢNG ĐƯỜNG · 20:05</span>
+        <span class="exit-badge">TẦNG 4 · EXIT</span>
+      </div>
+      <div class="gate-bottom">
+        <p class="gate-caption">
+          Thang máy tự dừng ở tầng bốn. Xoay nhẹ màn hình để quan sát cabin hoặc bước thẳng vào trang giới thiệu Phòng 404.
+        </p>
+        <div class="gate-actions">
+          <button type="button" class="btn-primary" id="btn-enter-gate">Bước ra trang giới thiệu →</button>
+          <button type="button" class="btn-ghost" id="btn-skip-gate">Bỏ qua</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= THANH ĐIỀU HƯỚNG TRÊN CÙNG ================= -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="#hero" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-text">PHÒNG 404</span>
+          <span class="brand-sub">// TẦNG 4</span>
+        </a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+          <a href="#overview">Bối cảnh</a>
+          <a href="#room-3d">Phòng 404 3D</a>
+          <a href="#campus-3d">Khuôn viên</a>
+          <a href="#characters">Nhân vật</a>
+          <a href="#group-chat">Nhóm Chat</a>
+          <a href="#builder">Hồ sơ</a>
+        </nav>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost btn-sm" id="btn-theme-toggle" title="Đổi ánh sáng giao diện">
+          <span class="icon-dot"></span>
+          <span id="theme-label">Đèn EXIT</span>
+        </button>
+
+        <button type="button" class="btn-ghost btn-sm" id="btn-audio-drawer" aria-expanded="false" aria-controls="audio-drawer">
+          <span>🎧</span>
+          <span class="hide-xs">Âm thanh</span>
+        </button>
+
+        <a href="#" id="btn-main-web" class="btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">
+          Web Chính
+        </a>
+
+        <a href="#" id="btn-ggai-top" class="btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+          Chơi GGAI
+        </a>
+      </div>
+    </div>
+
+    <div class="audio-drawer" id="audio-drawer" hidden>
+      <div class="audio-drawer-inner">
+        <div class="audio-meta">
+          <span class="mono-tag">TẦN SỐ ĐÊM KTX</span>
+          <strong id="audio-status-label">Đang tạm dừng · Chọn kênh bên dưới</strong>
+        </div>
+        <div class="audio-channels" id="audio-channels"></div>
+        <div class="audio-controls">
+          <button type="button" class="btn-primary btn-sm" id="btn-audio-play">▶ Phát</button>
+          <label class="vol-wrap">
+            <span class="mono-tag">ÂM LƯỢNG</span>
+            <input type="range" id="audio-vol" min="0" max="1" step="0.02" value="0.45" aria-label="Âm lượng" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <div class="status-strip-inner">
+      <div class="status-pill">
+        <span class="pulse-cyan"></span>
+        <span>HÀ NỘI · THỨ BA 24/12 · <strong>22:05</strong></span>
+      </div>
+      <div class="status-pill hide-sm">
+        <span>GIỚI NGHIÊM KTX: <strong>22:30</strong></span>
+      </div>
+      <div class="status-pill">
+        <span>NHIỆT ĐỘ NGOÀI TRỜI: <strong>12°C · MƯA PHÙN GIÓ MÙA</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= HERO / MỞ ĐẦU ================= -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-bg-layer" aria-hidden="true">
+        <img id="hero-bg-img" alt="" loading="eager" />
+        <div class="hero-bg-tint"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="mono-tag">KÝ TÚC XÁ NỮ · CÁNH 401–404</span>
+            <span class="exit-badge">EXIT</span>
+          </div>
+
+          <h1 class="hero-title">PHÒNG 404</h1>
+          <p class="hero-subtitle">Vòng Lặp Đêm Noel — Hà Nội 202x</p>
+
+          <blockquote class="hero-quote">
+            “Đèn tuýp trên trần tắt hết để khỏi hắt sáng ra hành lang. Giữa hơi ấm chật chội của mười ba con người quây tròn trên chiếc chiếu, trò bốc thăm thử thách vừa mới bắt đầu.”
+          </blockquote>
+
+          <div class="hero-cta">
+            <a href="#room-3d" class="btn-primary">Vào Phòng 404 (3D)</a>
+            <a href="#group-chat" class="btn-outline">Mở Nhóm Chat 404</a>
+            <a href="#builder" class="btn-ghost">Tạo Hồ Sơ</a>
+            <a href="#" id="btn-ggai-hero" class="btn-ghost" target="_blank" rel="noopener noreferrer">GGAI ↗</a>
+          </div>
+
+          <div class="hero-tags">
+            <span>#KinhDịTĩnh</span>
+            <span>#KTXHàNội</span>
+            <span>#KhôngJumpscare</span>
+            <span>#OpenWorld</span>
+            <span>#18+</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="tilt-frame" id="hero-parallax-card" data-tilt>
+            <div class="tilt-frame-cam">
+              <span>CAM-04 // TẦNG 4</span>
+              <span class="cam-rec">● GÓC KHUẤT</span>
+            </div>
+
+            <div class="hero-window-stage">
+              <div class="window-night-sky"></div>
+              <div class="window-moon-glow"></div>
+              <div class="window-mullion-v"></div>
+              <div class="window-mullion-h"></div>
+              <div class="window-sill">
+                <span class="sill-caption">BỆ CỬA SỔ TẦNG 4 · 22:05</span>
+              </div>
+              <div class="corridor-sign">
+                <span>PHÒNG</span>
+                <strong>404</strong>
+              </div>
+            </div>
+
+            <div class="tilt-frame-foot">
+              <div>
+                <span class="mono-tag">SỨC CHỨA ĐÊM 24/12</span>
+                <p>7 bạn nữ phòng 404 · 6 bạn nam Tòa Nam</p>
+              </div>
+              <span class="count-chip">13 NGƯỜI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 01. BỐI CẢNH ĐỜI THƯỜNG & DÒNG THỜI GIAN BỀ MẶT ================= -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01 // BỐI CẢNH BỀ MẶT</span>
+          <h2 class="section-title">Khúc cua cuối dãy tầng bốn</h2>
+          <p class="section-lead">
+            Một trường đại học lớn tại Hà Nội vào những ngày rét đậm cuối tháng Mười Hai. Không khí ôn thi, chạy deadline xen lẫn tiếng gió mùa rít dọc hành lang khu nội trú.
+          </p>
+        </div>
+
+        <div class="cards-3d-grid">
+          <article class="feature-card-3d" data-tilt>
+            <div class="card-glare"></div>
+            <span class="mono-tag">01 · KHÔNG GIAN</span>
+            <h3>Ký Túc Xá &amp; Trường Học 202x</h3>
+            <p>Hai tòa KTX chữ L riêng biệt cho nam và nữ, cùng khuôn viên rộng gồm căn tin, khu thể chất, hồ bơi và gần mười tòa giảng đường bảy tầng.</p>
+          </article>
+
+          <article class="feature-card-3d" data-tilt>
+            <div class="card-glare"></div>
+            <span class="mono-tag">02 · NHỊP ĐỘ</span>
+            <h3>Kinh Dị Tĩnh · Không Jumpscare</h3>
+            <p>Trải nghiệm bám sát đời thường sinh viên miền Bắc: áp lực giờ giới nghiêm 22:30, cảm giác bất an tĩnh lặng và ranh giới mơ hồ giữa thực tại với giấc ngủ.</p>
+          </article>
+
+          <article class="feature-card-3d" data-tilt>
+            <div class="card-glare"></div>
+            <span class="mono-tag">03 · TUYẾN CHƠI</span>
+            <h3>Đa Tuyến Tự Do &amp; Sinh Tồn</h3>
+            <p>Chọn nhập vai ở vị trí #1 của phòng 404 (Tuyến Nữ) hoặc một trong sáu bạn nam sang chơi đêm Noel (Tuyến Nam). Mọi câu trả lời đều nằm trong cuộc chơi.</p>
+          </article>
+        </div>
+
+        <div class="timeline-panel">
+          <div class="timeline-head">
+            <span class="mono-tag">NHỮNG CHUYỆN CẢ PHÒNG ĐỀU BIẾT TRƯỚC ĐÊM NOEL</span>
+          </div>
+          <div class="timeline-list">
+            <div class="tl-item">
+              <span class="tl-time">Đầu năm nhất</span>
+              <div class="tl-body">
+                <h4>Tối đầu dọn vào phòng 404</h4>
+                <p>Tám bạn nữ tắt bớt đèn, tụm lại kể chuyện ma làm quen. Vài tuần đầu đôi lúc có đứa bị bóng đè giữa đêm, nhưng sinh viên thức khuya cũng quen dần.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-time">Hết tháng thứ hai</span>
+              <div class="tl-body">
+                <h4>Giường tầng trên để trống</h4>
+                <p>Thảo Nguyên đột ngột thu dọn đồ ra ngoài thuê trọ cùng khu, để lại chiếc giường tầng trên ngay sát cửa sổ phòng 404 trống không từ dạo ấy.</p>
+              </div>
+            </div>
+            <div class="tl-item">
+              <span class="tl-time">Hai hôm trước</span>
+              <div class="tl-body">
+                <h4>Mười lăm phút lặng ngắt</h4>
+                <p>Giữa lúc cả phòng đang nói chuyện rôm rả, bỗng dưng im phăng phắc. Năm người nghe rõ tiếng cào cửa gỗ và kéo mở cửa sổ từ ngoài tầng 4; riêng hai người sát cửa sổ hoàn toàn không nghe thấy gì.</p>
+              </div>
+            </div>
+            <div class="tl-item is-now">
+              <span class="tl-time">22:05 · 24/12</span>
+              <div class="tl-body">
+                <h4>Đêm Noel quây chiếu</h4>
+                <p>Trước giờ đóng cổng, nhóm sáu bạn nam từ tòa đối diện né góc camera hành lang lên chơi. Mười ba người quây tròn trên chiếu giữa phòng, bắt đầu trò bốc thăm thử thách.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02. MÔ PHỎNG KHÔNG GIAN 3D PHÒNG 404 NÂNG CAO ================= -->
+    <section class="section section-dark" id="room-3d">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02 // MÔ HÌNH 3D TƯƠNG TÁC</span>
+          <h2 class="section-title">Không gian thực tế Phòng 404</h2>
+          <p class="section-lead">
+            Xoay 360° hoặc bật chế độ <strong>Đi bộ tầm mắt người thật</strong> để tự bước từ khúc cua hành lang vào chiếu Noel và Khu A; đóng mở cửa gỗ 404 hay kéo rèm cửa sổ tầng 4.
+          </p>
+        </div>
+
+        <div class="viewer-shell">
+          <div class="viewer-toolbar">
+            <div class="toolbar-group" id="room3d-presets" role="group" aria-label="Góc camera Phòng 404">
+              <button type="button" class="pill-btn is-active" data-preset="overview">Toàn cảnh 404</button>
+              <button type="button" class="pill-btn" data-preset="mat">Chiếu Noel</button>
+              <button type="button" class="pill-btn" data-preset="window">Dãy Cửa Sổ T4</button>
+              <button type="button" class="pill-btn" data-preset="wall">Dãy Tường Kín</button>
+              <button type="button" class="pill-btn" data-preset="zoneA">Khu A &amp; Gương</button>
+              <button type="button" class="pill-btn" data-preset="corridor">Khúc cua Hành lang</button>
+            </div>
+
+            <div class="toolbar-group toolbar-lights" id="room3d-lights" role="group" aria-label="Ánh sáng phòng">
+              <button type="button" class="pill-btn is-active" data-light="noel">Đèn Noel</button>
+              <button type="button" class="pill-btn" data-light="fluorescent">Đèn Tuýp</button>
+              <button type="button" class="pill-btn" data-light="flashlight">Đèn Pin</button>
+            </div>
+          </div>
+
+          <div class="viewer-subbar">
+            <div class="toolbar-group" id="room3d-mode-btns">
+              <button type="button" class="hud-btn is-active" data-nav="orbit">🔄 Xoay 360°</button>
+              <button type="button" class="hud-btn" data-nav="fps">🚶 Đi bộ Góc nhìn Thứ 1</button>
+            </div>
+            <div class="toolbar-group">
+              <button type="button" class="hud-btn" id="btn-toggle-door">🚪 Đóng / Hé Cửa 404</button>
+              <button type="button" class="hud-btn" id="btn-toggle-curtain">🪟 Kéo / Mở Rèm Cửa Sổ</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage" id="room3d-wrap">
+            <canvas id="room3d-canvas" aria-label="Mô hình 3D Phòng 404"></canvas>
+
+            <div class="stage-hud-top">
+              <span class="hud-chip" id="room3d-mode-chip">PHÒNG 404 · XOAY QUAN SÁT</span>
+              <div class="stage-hud-actions">
+                <button type="button" class="hud-btn" id="btn-toggle-3d-lock">
+                  <span id="lock-3d-text">Mở khóa xoay 360°</span>
+                </button>
+                <button type="button" class="hud-btn" id="btn-reset-cam">Đặt lại góc</button>
+              </div>
+            </div>
+
+            <!-- Bộ nút di chuyển khi bật chế độ Đi bộ FPS (hỗ trợ cả cảm ứng Android/iOS lẫn chuột) -->
+            <div class="fps-pad" id="fps-pad" hidden aria-label="Điều hướng bước đi">
+              <button type="button" class="fps-btn" data-move="fwd" aria-label="Đi thẳng">▲</button>
+              <div class="fps-row">
+                <button type="button" class="fps-btn" data-move="left" aria-label="Sang trái">◀</button>
+                <button type="button" class="fps-btn" data-move="back" aria-label="Lùi lại">▼</button>
+                <button type="button" class="fps-btn" data-move="right" aria-label="Sang phải">▶</button>
+              </div>
+              <span class="fps-key-tip">WASD / Kéo nhìn quanh</span>
+            </div>
+
+            <div class="stage-hud-bottom">
+              <span class="hud-hint" id="stage-hint">
+                Chạm vào giường, cửa sổ, gương Khu A hoặc cửa gỗ để xem vị trí.
+              </span>
+            </div>
+
+            <aside class="hotspot-card" id="room3d-hotspot-card" hidden>
+              <button type="button" class="hotspot-close" id="btn-close-hotspot" aria-label="Đóng ghi chú">×</button>
+              <span class="mono-tag" id="hotspot-meta">VỊ TRÍ</span>
+              <h3 id="hotspot-title">Tên vị trí</h3>
+              <p id="hotspot-desc">Mô tả bề mặt...</p>
+            </aside>
+
+            <div class="canvas-fallback" id="room3d-fallback" hidden>
+              <p>Thiết bị không hỗ trợ WebGL 3D. Vui lòng mở bản đồ mặt bằng 2D bên dưới.</p>
+            </div>
+          </div>
+
+          <div class="blueprint-bar">
+            <button type="button" class="btn-ghost btn-sm" id="btn-toggle-blueprint" aria-expanded="false">
+              📐 Xem sơ đồ mặt bằng đối chiếu (3D ↔ 2D)
+            </button>
+            <span class="mono-tag">TẦNG 4 CUỐI DÃY · KHU A SÂU TRONG · 13 ĐÔI DÉP Ở CỬA</span>
+          </div>
+
+          <div class="blueprint-panel" id="room-blueprint-panel" hidden>
+            <div class="bp-grid">
+              <div class="bp-zone-a">
+                <div class="bp-box">
+                  <strong>Bồn rửa mặt + Gương</strong>
+                  <span>&amp; Khoảng trống (Trái, sâu trong)</span>
+                </div>
+                <div class="bp-box">
+                  <strong>Phòng tắm + Toilet</strong>
+                  <span>Cửa đóng kín (Phải, sâu trong)</span>
+                </div>
+              </div>
+
+              <div class="bp-main">
+                <div class="bp-col bp-win">
+                  <div class="bp-label-side">CỬA SỔ TẦNG 4 (Bệ đặt búp bê)</div>
+                  <div class="bp-bunk">
+                    <strong>Trên: #1 / Hạ Vy</strong>
+                    <span>Dưới: Hà My</span>
+                  </div>
+                  <div class="bp-bunk is-empty">
+                    <strong>Trên: GIƯỜNG TRỐNG</strong>
+                    <span>Dưới: Bảo Anh</span>
+                  </div>
+                </div>
+
+                <div class="bp-aisle">
+                  <div class="bp-mat">
+                    <span>CHIẾU ĐÊM NOEL</span>
+                    <small>6 bạn nam &amp; cả phòng quây tròn</small>
+                  </div>
+                  <div class="bp-door">CỬA RA VÀO 404 → KHÚC CUA HÀNH LANG 401–404</div>
+                </div>
+
+                <div class="bp-col bp-wall">
+                  <div class="bp-label-side">TƯỜNG KÍN</div>
+                  <div class="bp-bunk">
+                    <strong>Trên: Minh Thư</strong>
+                    <span>Dưới: Khánh Chi</span>
+                  </div>
+                  <div class="bp-bunk">
+                    <strong>Trên: Phương Linh</strong>
+                    <span>Dưới: Minh Khuê</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 03. MÔ HÌNH KHUÔN VIÊN TRƯỜNG 3D & THANG MÁY TẦNG 4 ================= -->
+    <section class="section" id="campus-3d">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03 // KHUÔN VIÊN ĐẠI HỌC</span>
+          <h2 class="section-title">Bản đồ 3D &amp; Lịch sinh hoạt nội trú</h2>
+          <p class="section-lead">
+            Nhấn trực tiếp vào từng tòa nhà trên sa bàn 3D hoặc chọn khu vực để xem khung giờ mở cửa công khai của toàn trường.
+          </p>
+        </div>
+
+        <div class="campus-layout">
+          <div class="campus-stage-wrap">
+            <canvas id="campus3d-canvas" aria-label="Sa bàn 3D khuôn viên trường đại học"></canvas>
+            <div class="campus-stage-overlay">
+              <span class="hud-chip">KHUÔN VIÊN ĐẠI HỌC · HÀ NỘI</span>
+              <span class="hud-chip">NHẤN TÒA NHÀ ĐỂ XOAY TỚI</span>
+            </div>
+            <div class="canvas-fallback" id="campus3d-fallback" hidden>
+              <p>Sa bàn 3D đang ở chế độ rút gọn.</p>
+            </div>
+          </div>
+
+          <div class="campus-info-col">
+            <div class="zone-tabs" id="campus-zone-tabs"></div>
+
+            <div class="zone-detail-card">
+              <div class="zone-detail-top">
+                <span class="mono-tag" id="campus-zone-tag">KHU VỰC</span>
+                <span class="zone-hours-pill" id="campus-zone-hours">06:00 – 22:30</span>
+              </div>
+              <h3 id="campus-zone-title">Tòa KTX Nữ (Chữ L · 4 Tầng)</h3>
+              <p id="campus-zone-desc">Đang tải thông tin khu vực...</p>
+            </div>
+
+            <div class="campus-clock-summary">
+              <div class="clock-row"><span>06:00</span><p>Bác Tám mở cổng KTX &amp; toàn trường đón sinh viên.</p></div>
+              <div class="clock-row"><span>18:30</span><p>Kết thúc ca học cuối tại các tòa giảng đường.</p></div>
+              <div class="clock-row"><span>20:00</span><p>Căn tin &amp; BQL KTX đóng cửa; bảo vệ bắt đầu đi khóa phòng học.</p></div>
+              <div class="clock-row"><span>22:00</span><p>Khu Thể chất và Hồ bơi tắt đèn, ngừng hoạt động.</p></div>
+              <div class="clock-row is-alert"><span>22:30</span><p>Giờ giới nghiêm bắt buộc có mặt tại hai tòa KTX.</p></div>
+            </div>
+
+            <button type="button" class="btn-outline" id="btn-open-elevator-3d">
+              🛗 Xem mô hình 3D Thang máy Tầng 4 &amp; Biển EXIT
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 04. DANH SÁCH NHÂN VẬT CÔNG KHAI ================= -->
+    <section class="section section-dark" id="characters">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04 // GƯƠNG MẶT QUEN THUỘC</span>
+          <h2 class="section-title">Mười ba sinh viên đêm Noel &amp; Nhân sự trường</h2>
+          <p class="section-lead">
+            Hồ sơ bề mặt về ngoại hình, ngành học, mùi hương và ấn tượng thường ngày. Nhấn vào từng thẻ để xem chi tiết.
+          </p>
+        </div>
+
+        <div class="char-controls">
+          <div class="char-filters" id="char-filters">
+            <button type="button" class="pill-btn is-active" data-filter="all">Tất cả</button>
+            <button type="button" class="pill-btn" data-filter="dorm404">Phòng 404 (Nữ)</button>
+            <button type="button" class="pill-btn" data-filter="guys">Tòa KTX Nam</button>
+            <button type="button" class="pill-btn" data-filter="staff">Nhà trường &amp; Khác</button>
+          </div>
+          <div class="char-route-sync" id="char-route-notice">
+            Đang hiển thị đầy đủ đội hình · Đồng bộ Tuyến ở mục Hồ sơ bên dưới
+          </div>
+        </div>
+
+        <div class="char-grid" id="char-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= 05. NHÓM CHAT TRỰC TUYẾN FIREBASE & CONFESSION ================= -->
+    <section class="section" id="group-chat">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">05 // CỘNG ĐỒNG &amp; BẢNG TIN</span>
+          <h2 class="section-title">Nhóm Chat Phòng 404 &amp; Confession Trường</h2>
+          <p class="section-lead">
+            Đăng nhập bằng tài khoản cá nhân để trò chuyện trực tiếp cùng người chơi khác ngay trong khung Messenger đêm Noel, hoặc xem tin đồn sinh viên trước khi vào GGAI.
+          </p>
+        </div>
+
+        <div class="community-layout">
+          <!-- KHUNG ĐIỆN THOẠI NHÓM CHAT THẬT (FIREBASE AUTH + FIRESTORE) -->
+          <div class="phone-chat-shell">
+            <div class="phone-topbar">
+              <div>
+                <span class="mono-tag">MESSENGER · GROUP CHAT</span>
+                <h3>PHÒNG 404 TẦNG 4</h3>
+              </div>
+              <span class="conn-badge" id="chat-conn-badge">ĐANG KẾT NỐI...</span>
+            </div>
+
+            <!-- Giao diện Đăng nhập / Đăng ký bằng Tên tài khoản & Mật khẩu -->
+            <div class="chat-auth-box" id="chat-auth-panel">
+              <div class="auth-tabs">
+                <button type="button" class="pill-btn is-active" id="tab-login">Đăng nhập</button>
+                <button type="button" class="pill-btn" id="tab-register">Tạo tài khoản</button>
+              </div>
+
+              <form id="chat-auth-form" class="auth-form" onsubmit="return false;">
+                <label class="field">
+                  <span>Tên tài khoản (viết liền không dấu)</span>
+                  <input type="text" id="auth-user" placeholder="VD: khanh_an404" autocomplete="username" maxlength="24" required />
+                </label>
+
+                <label class="field">
+                  <span>Mật khẩu (tối thiểu 6 ký tự)</span>
+                  <input type="password" id="auth-pass" placeholder="Nhập mật khẩu..." autocomplete="current-password" minlength="6" required />
+                </label>
+
+                <div class="auth-register-fields" id="auth-register-fields" hidden>
+                  <label class="field">
+                    <span>Tên hiển thị trong nhóm</span>
+                    <input type="text" id="auth-display" placeholder="VD: Khánh An" maxlength="28" />
+                  </label>
+                  <label class="field">
+                    <span>Vai trò / Khu ở</span>
+                    <select id="auth-badge">
+                      <option value="Phòng 404">Phòng 404</option>
+                      <option value="Tòa Nam">Tòa Nam</option>
+                      <option value="Cánh 405–410">Cánh 405–410</option>
+                      <option value="Khách ghé KTX">Khách ghé KTX</option>
+                    </select>
+                  </label>
+                </div>
+
+                <p class="auth-error" id="auth-error" hidden></p>
+
+                <button type="submit" class="btn-primary" id="btn-auth-submit">
+                  Đăng nhập vào Nhóm Chat
+                </button>
+              </form>
+            </div>
+
+            <!-- Giao diện Phòng Chat thời gian thực khi đã đăng nhập -->
+            <div class="chat-room-box" id="chat-room-panel" hidden>
+              <div class="chat-user-bar">
+                <span id="chat-me-label">Đang đăng nhập: ...</span>
+                <button type="button" class="hud-btn" id="btn-logout">Đăng xuất</button>
+              </div>
+
+              <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+
+              <form class="chat-send-form" id="chat-send-form" onsubmit="return false;">
+                <input type="text" id="chat-input" placeholder="Nhắn vào nhóm Phòng 404..." maxlength="400" autocomplete="off" />
+                <button type="submit" class="btn-primary btn-sm" id="btn-chat-send">Gửi</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- CỘT PHẢI: CONFESSION BỀ MẶT + LỆNH GGAI -->
+          <div class="community-side">
+            <div class="cfs-stack" id="cfs-list"></div>
+
+            <div class="commands-strip-vertical">
+              <div class="cmd-card">
+                <code>!mess</code>
+                <span>Mở Messenger nhóm phòng 404 khi chơi trên GGAI</span>
+              </div>
+              <div class="cmd-card">
+                <code>!cfs</code>
+                <span>Đọc Confession mới và tin đồn trong trường</span>
+              </div>
+              <div class="cmd-card">
+                <code>!bando</code>
+                <span>Xem vị trí hiện tại và giờ đóng mở các khu</span>
+              </div>
+              <div class="cmd-card">
+                <code>!so</code>
+                <span>Kiểm tra ghi chú những gì chính bạn đã thấy</span>
+              </div>
+              <div class="cmd-card">
+                <code>!skip</code>
+                <span>Tua nhanh khoảng thời gian sinh hoạt bình thường</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 06. TRÌNH TẠO HỒ SƠ SINH VIÊN (TURN 0 CHO GGAI) ================= -->
+    <section class="section section-dark" id="builder">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">06 // KHỞI TẠO NHÂN VẬT</span>
+          <h2 class="section-title">Hồ sơ Sinh viên — Phòng 404</h2>
+          <p class="section-lead">
+            Chọn Tuyến chơi, điền thông tin cá nhân (hoặc để [Tự động]) rồi sao chép nguyên bản hồ sơ để dán trực tiếp vào GGAI. Bắt buộc từ 18 tuổi trở lên.
+          </p>
+        </div>
+
+        <div class="builder-layout">
+          <form class="builder-form" id="sheet-form" onsubmit="return false;">
+            <div class="route-selector">
+              <button type="button" class="route-card is-active" id="route-btn-1" data-route="1">
+                <span class="mono-tag">TUYẾN [1]</span>
+                <strong>Tuyến Nữ — Vị trí #1</strong>
+                <small>Giường trên góc trong sát cửa sổ 404, đối đầu giường trống. Đủ 6 bạn nam sang chơi Noel.</small>
+              </button>
+              <button type="button" class="route-card" id="route-btn-2" data-route="2">
+                <span class="mono-tag">TUYẾN [2]</span>
+                <strong>Tuyến Nam — Tòa Nam</strong>
+                <small>1 trong 6 bạn nam sang phòng 404 đêm Noel. Hạ Vy giữ vị trí #1 phòng 404.</small>
+              </button>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Họ và tên</span>
+                <input type="text" id="f-name" placeholder="VD: Trần Khánh An (trống = Tự động)" maxlength="60" />
+              </label>
+
+              <label class="field">
+                <span>Tuổi (18+ · 19 hoặc 20)</span>
+                <select id="f-age">
+                  <option value="19">19 tuổi (Năm nhất chuẩn)</option>
+                  <option value="20">20 tuổi (Học trễ / bảo lưu 1 năm)</option>
+                  <option value="Tự động">[Tự động]</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Đại từ ngôi 3</span>
+                <input type="text" id="f-pronoun" placeholder="VD: cô / cậu / anh..." maxlength="30" />
+              </label>
+
+              <label class="field">
+                <span>Xưng hô hội thoại</span>
+                <input type="text" id="f-address" placeholder="VD: tao–mày, tôi–cậu, xưng tên..." maxlength="50" />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Ngành học</span>
+              <input type="text" id="f-major" placeholder="VD: Kiến trúc, Kinh tế, Báo chí... (trống = Tự động)" maxlength="60" />
+            </label>
+
+            <label class="field">
+              <span>Ngoại hình, Đồ đêm Noel &amp; Mùi hương</span>
+              <textarea id="f-look" rows="2" placeholder="Tóm gọn 1–2 dòng: vóc dáng, trang phục mặc tối Noel, mùi nước hoa/xà phòng..."></textarea>
+            </label>
+
+            <label class="field">
+              <span>Tính cách &amp; Đồ mang theo</span>
+              <textarea id="f-trait" rows="2" placeholder="VD: Trầm tính / lì / hay quên | Điện thoại, chìa khóa, móc khóa hoặc vật phòng thân..."></textarea>
+            </label>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Tình cảm (Đa tuyến · Tùy chọn)</span>
+                <select id="f-romance">
+                  <option value="Tự do">Tự do</option>
+                  <option value="BG">BG (Nam – Nữ)</option>
+                  <option value="GL">GL (Nữ – Nữ)</option>
+                  <option value="BL">BL (Nam – Nam)</option>
+                  <option value="Không đẩy tình cảm">Không đẩy tình cảm</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Ngôn ngữ 18+</span>
+                <select id="f-mode18">
+                  <option value="[1] Tiết chế Điện ảnh">[1] Tiết chế Điện ảnh (Mặc định)</option>
+                  <option value="[2] Trực diện Trần trụi">[2] Trực diện Trần trụi</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Bí mật cá nhân</span>
+              <input type="text" id="f-secret" placeholder='Tự điền hoặc để "Không có"' maxlength="160" />
+              <small class="field-note">Lưu ý: Dù thiết lập từng quen người đã khuất, thế giới này vận hành độc lập và không có tuyến cảm hóa.</small>
+            </label>
+
+            <div class="builder-actions">
+              <button type="button" class="btn-ghost" id="btn-random-sheet">🎲 Điền Mẫu Ngẫu Nhiên</button>
+              <button type="button" class="btn-primary" id="btn-copy-sheet">📋 Copy Hồ Sơ Chuẩn GGAI</button>
+            </div>
+          </form>
+
+          <div class="builder-preview-wrap">
+            <div class="preview-head">
+              <span class="mono-tag">BẢN XUẤT CHUẨN TURN 0 · DÁN VÀO GGAI</span>
+              <a href="#" id="btn-ggai-builder" class="btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+                Mở GGAI ngay ↗
+              </a>
+            </div>
+            <pre class="sheet-preview" id="sheet-preview" tabindex="0"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CHÂN TRANG ================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">PHÒNG 404 // VÒNG LẶP ĐÊM NOEL</strong>
+        <p class="footer-note">Trang giới thiệu bối cảnh, mô phỏng 3D &amp; cộng đồng trực tuyến cho trải nghiệm nhập vai sinh tồn trên GGAI.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Lên đầu trang</a>
+        <a href="#" id="btn-main-web-foot" target="_blank" rel="noopener noreferrer">Trang Web Chính</a>
+        <a href="#" id="btn-ggai-foot" target="_blank" rel="noopener noreferrer">Chơi trên GGAI</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL HỒ SƠ NHÂN VẬT ================= -->
+  <div class="modal-backdrop" id="char-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-card">
+      <div class="modal-topbar">
+        <span class="mono-tag" id="modal-badge">HỒ SƠ BỀ MẶT</span>
+        <div class="modal-nav-btns">
+          <button type="button" class="hud-btn" id="modal-prev" aria-label="Nhân vật trước">‹ Trước</button>
+          <button type="button" class="hud-btn" id="modal-next" aria-label="Nhân vật sau">Sau ›</button>
+          <button type="button" class="hud-btn" id="modal-close" aria-label="Đóng cửa sổ">×</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-portrait-col">
+          <div class="modal-portrait" id="modal-portrait"></div>
+          <div class="modal-bunk-box">
+            <span class="mono-tag">VỊ TRÍ / KHU VỰC</span>
+            <p id="modal-bunk">—</p>
+          </div>
+        </div>
+
+        <div class="modal-info-col">
+          <h3 id="modal-name">Tên nhân vật</h3>
+          <p class="modal-sub" id="modal-sub">Tuổi · Ngành học</p>
+
+          <div class="modal-block">
+            <h4>01 // NGOẠI HÌNH &amp; TRANG PHỤC</h4>
+            <p id="modal-look">—</p>
+          </div>
+
+          <div class="modal-block">
+            <h4>02 // MÙI HƯƠNG ĐẶC TRƯNG</h4>
+            <p id="modal-scent">—</p>
+          </div>
+
+          <div class="modal-block">
+            <h4>03 // PHONG THÁI &amp; XƯNG HÔ</h4>
+            <p id="modal-style">—</p>
+          </div>
+
+          <div class="modal-block">
+            <h4>04 // GHI CHÚ ĐỜI THƯỜNG</h4>
+            <p id="modal-note">—</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Three.js r147 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"
+    onerror="this.onerror=null;this.src='https://unpkg.com/three@0.147.0/build/three.min.js';"></script>
+
+  <!-- Firebase Compat SDK (Auth + Firestore) cho Nhóm Chat thật -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <!-- Các module JS tách riêng rõ ràng -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/room3d.js"></script>
+  <script defer src="js/campus3d.js"></script>
+  <script defer src="js/chat.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
