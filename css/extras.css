@@ -547,3 +547,11 @@
     font-size: 16px;
   }
 }
+/* Phủ ảnh Phòng 404 làm nền cố định mờ xuyên suốt cả trang web */
+.hero { overflow: visible; }
+.status-strip, .section, .footer { position: relative; z-index: 1; }
+.hero-bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.hero-bg-layer img { opacity: 0.3; filter: saturate(0.72) contrast(1.1); }
+.hero-bg-tint { background: radial-gradient(circle at 65% 38%, rgba(19, 35, 30, 0.35), rgba(7, 12, 11, 0.9) 82%); }
+.section-dark { background: rgba(11, 20, 17, 0.78); }
+.footer { background: rgba(5, 9, 8, 0.88); }
