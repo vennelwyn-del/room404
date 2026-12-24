@@ -6,34 +6,27 @@
 window.PHONG404_CONFIG = {
   // 1. CÁC LIÊN KẾT CHÍNH
   LINKS: {
-    // Link Website chính của bạn (nút "Web Chính" ở thanh trên cùng & chân trang)
-    mainWebsite: "vennelwyn-del.github.io/baoungdoinhau",
-
-    // Dán link phòng chat / bot PHÒNG 404 trên GGAI vào đây
+    mainWebsite: "https://vennelwyn-del.github.io/The-Showrunner-rz/",
     ggaiPlay: "https://gemini.google.com/",
-
-    // Tuỳ chọn: link cộng đồng nếu có
     community: ""
   },
 
-  // 2. CẤU HÌNH FIREBASE CHO NHÓM CHAT THẬT (Authentication + Cloud Firestore)
-  // Dán đoạn firebaseConfig lấy từ Firebase Console vào đây.
-  // Nếu tạm để trống "", nhóm chat sẽ tự chạy ở Chế độ Demo cục bộ trên trình duyệt.
+  // 2. CẤU HÌNH FIREBASE REALTIME DATABASE (Đã điền sẵn cho project baoungdoinhau)
   FIREBASE: {
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: ""
+    apiKey: "AIzaSyB4FWI8zc2ZpclY0bDTiwZg8Krd5wsArHA",
+    authDomain: "baoungdoinhau.firebaseapp.com",
+    databaseURL: "https://baoungdoinhau-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "baoungdoinhau",
+    storageBucket: "baoungdoinhau.firebasestorage.app",
+    messagingSenderId: "950637415083",
+    appId: "1:950637415083:web:a0e37b9f609571a03f45ee",
+    // Nhánh dữ liệu riêng của Phòng 404 trên Realtime Database
+    rtdbRootNode: "phong404_chat"
   },
 
-  // 3. HÌNH ẢNH (Hỗ trợ link ảnh mạng hoặc đường dẫn cục bộ như "assets/images/ten_anh.jpg")
+  // 3. HÌNH ẢNH
   IMAGES: {
-    // Ảnh nền mờ ở phần đầu trang (Hero). Để "" nếu dùng nền tối xanh lạnh mặc định.
     heroBanner: "",
-
-    // Ảnh đại diện từng nhân vật (Để "" web tự vẽ thẻ chữ cái ký túc xá)
     characters: {
       ha_vy: "",
       minh_thu: "",
@@ -57,7 +50,6 @@ window.PHONG404_CONFIG = {
   },
 
   // 4. NHẠC NỀN / ÂM THANH MÔI TRƯỜNG (3 KÊNH)
-  // Dán link .mp3 / .ogg hoặc "assets/audio/nhac.mp3". Để "" sẽ tự phát âm thanh KTX giả lập.
   AUDIO_CHANNELS: [
     {
       id: "wind_dorm",
@@ -84,14 +76,8 @@ window.PHONG404_CONFIG = {
 
   // 5. CÀI ĐẶT HIỂN THỊ & TRẢI NGHIỆM 3D
   SETTINGS: {
-    // "exit" (xanh lạnh hành lang) hoặc "noel" (pha ánh đèn học đêm Noel)
     defaultTheme: "exit",
-
-    // Hiệu ứng thẻ nghiêng 3D trên PC/Laptop
     enableCardTilt3D: true,
-
-    // Đổi thành true nếu bạn muốn hiện Cổng Thang Máy 3D ngay lúc mới mở trang web
-    // (Khi để false, khách vẫn có thể bấm nút xem mô hình 3D Thang máy ở mục 03)
     enableElevatorIntro: false
   }
 };

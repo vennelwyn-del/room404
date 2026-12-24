@@ -1,8 +1,8 @@
 /* ==========================================================================
-   PHẦN MỞ RỘNG — CỔNG THANG MÁY TẦNG 4, ĐIỀU KHIỂN FPS & NHÓM CHAT FIREBASE
+   PHẦN MỞ RỘNG — CỔNG THANG MÁY TẦNG 4, ĐIỀU KHIỂN FPS & NHÓM CHAT + AVATAR
    ========================================================================== */
 
-/* 1. Cổng chào 3D Thang máy Tầng 4 (lấy cảm hứng tinh tế, có nút Bỏ qua) */
+/* 1. Cổng chào 3D Thang máy Tầng 4 */
 .elevator-gate {
   position: fixed;
   inset: 0;
@@ -71,7 +71,7 @@
   gap: 10px;
 }
 
-/* 2. Thanh công cụ phụ của Phòng 404 3D (Chế độ Đi bộ + Cửa + Rèm) */
+/* 2. Thanh công cụ phụ Phòng 404 3D & Bộ nút Đi bộ FPS */
 .viewer-subbar {
   display: flex;
   flex-wrap: wrap;
@@ -80,7 +80,6 @@
   gap: 10px;
 }
 
-/* Bộ nút bước đi D-Pad góc dưới trái khung 3D khi bật Chế độ Đi bộ FPS */
 .fps-pad {
   position: absolute;
   left: 14px;
@@ -131,10 +130,10 @@
   margin-top: 2px;
 }
 
-/* 3. Bố cục Cộng đồng: Điện thoại Chat thật bên trái + Confession & Lệnh bên phải */
+/* 3. Bố cục Cộng đồng & Khung Điện Thoại Messenger */
 .community-layout {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.08fr 0.92fr;
   gap: 24px;
   align-items: start;
 }
@@ -157,7 +156,6 @@
   gap: 10px;
 }
 
-/* Khung Điện Thoại Messenger Phòng 404 */
 .phone-chat-shell {
   display: flex;
   flex-direction: column;
@@ -166,8 +164,8 @@
   background: #09110f;
   border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-deep);
-  min-height: 520px;
-  max-height: 640px;
+  min-height: 560px;
+  max-height: 700px;
 }
 
 .phone-topbar {
@@ -210,7 +208,7 @@
   color: var(--noel-amber);
 }
 
-/* Hộp Đăng nhập / Đăng ký */
+/* Đăng nhập / Đăng ký */
 .chat-auth-box {
   padding: 22px 20px;
   display: flex;
@@ -247,7 +245,7 @@
   font-size: 12.5px;
 }
 
-/* Phòng chat sau khi đăng nhập */
+/* Thanh thông tin User + Avatar hiện tại */
 .chat-room-box {
   display: flex;
   flex-direction: column;
@@ -256,48 +254,176 @@
 }
 
 .chat-user-bar {
-  padding: 9px 16px;
-  background: rgba(19, 35, 30, 0.65);
+  padding: 10px 14px;
+  background: rgba(19, 35, 30, 0.72);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  font-size: 12.5px;
+}
+
+.chat-me-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.chat-me-avatar,
+.msg-avatar,
+.avatar-preview-lg {
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #142822;
+  color: var(--ice-white);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.chat-me-avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+}
+
+.avatar-preview-lg {
+  width: 56px;
+  height: 56px;
+  font-size: 22px;
+}
+
+.msg-avatar {
+  width: 30px;
+  height: 30px;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.chat-me-avatar img,
+.msg-avatar img,
+.avatar-preview-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chat-me-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.chat-me-meta strong {
+  font-size: 13px;
+  color: var(--ice-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-me-meta small {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent);
+}
+
+.chat-bar-btns {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Ngăn kéo đổi Avatar & Tên hiển thị */
+.chat-profile-drawer {
+  padding: 14px 16px;
+  background: #0d1a16;
+  border-bottom: 1px solid var(--border-strong);
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.profile-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.profile-preview-text p {
+  margin: 2px 0 0;
+  font-size: 12px;
   color: var(--mint-mist);
 }
 
+.profile-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-upload-row,
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.file-pick-label {
+  cursor: pointer;
+}
+
+/* Danh sách tin nhắn có Avatar đồng bộ */
 .chat-messages {
   flex: 1;
-  padding: 16px;
+  padding: 16px 14px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 12px;
   background:
     radial-gradient(circle at 80% 15%, rgba(81, 147, 136, 0.08), transparent 45%),
     #08100e;
 }
 
-.msg-item {
-  max-width: 86%;
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 90%;
   align-self: flex-start;
+}
+
+.msg-row.is-mine {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.msg-row.is-system {
+  align-self: center;
+  max-width: 100%;
+}
+
+.msg-item {
   padding: 9px 13px;
   border-radius: 14px 14px 14px 4px;
   background: #14241f;
   border: 1px solid var(--border-subtle);
+  min-width: 0;
 }
 
-.msg-item.is-mine {
-  align-self: flex-end;
+.msg-row.is-mine .msg-item {
   border-radius: 14px 14px 4px 14px;
   background: #1d3a32;
   border-color: var(--border-strong);
 }
 
-.msg-item.is-system {
-  max-width: 100%;
-  align-self: center;
+.msg-row.is-system .msg-item {
   background: rgba(19, 35, 30, 0.55);
   border-style: dashed;
   border-radius: 10px;
@@ -357,7 +483,7 @@
   word-break: break-word;
 }
 
-.msg-item.is-system .msg-text {
+.msg-row.is-system .msg-text {
   font-size: 12px;
   color: var(--mint-mist);
 }
@@ -401,8 +527,8 @@
   }
 
   .phone-chat-shell {
-    min-height: 460px;
-    max-height: 560px;
+    min-height: 500px;
+    max-height: 620px;
   }
 
   .fps-pad {
@@ -415,7 +541,9 @@
     height: 34px;
   }
 
-  .chat-send-form input {
+  .chat-send-form input,
+  .chat-profile-drawer input,
+  .chat-profile-drawer select {
     font-size: 16px;
   }
 }

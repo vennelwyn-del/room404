@@ -18,7 +18,7 @@
   <div class="film-grain" aria-hidden="true"></div>
   <div class="vignette-overlay" aria-hidden="true"></div>
 
-  <!-- ================= CỔNG CHÀO 3D: THANG MÁY TẦNG 4 (TÙY CHỌN BẬT/TẮT TRONG CONFIG) ================= -->
+  <!-- ================= CỔNG CHÀO 3D: THANG MÁY TẦNG 4 ================= -->
   <div class="elevator-gate" id="elevator-gate" hidden aria-label="Trải nghiệm Thang máy Tầng 4">
     <canvas id="elevator3d-canvas"></canvas>
     <div class="gate-overlay">
@@ -254,7 +254,7 @@
       </div>
     </section>
 
-    <!-- ================= 02. MÔ PHỎNG KHÔNG GIAN 3D PHÒNG 404 NÂNG CAO ================= -->
+    <!-- ================= 02. MÔ PHỎNG KHÔNG GIAN 3D PHÒNG 404 ================= -->
     <section class="section section-dark" id="room-3d">
       <div class="container">
         <div class="section-head">
@@ -307,7 +307,6 @@
               </div>
             </div>
 
-            <!-- Bộ nút di chuyển khi bật chế độ Đi bộ FPS (hỗ trợ cả cảm ứng Android/iOS lẫn chuột) -->
             <div class="fps-pad" id="fps-pad" hidden aria-label="Điều hướng bước đi">
               <button type="button" class="fps-btn" data-move="fwd" aria-label="Đi thẳng">▲</button>
               <div class="fps-row">
@@ -473,19 +472,18 @@
       </div>
     </section>
 
-    <!-- ================= 05. NHÓM CHAT TRỰC TUYẾN FIREBASE & CONFESSION ================= -->
+    <!-- ================= 05. NHÓM CHAT TRỰC TUYẾN & CONFESSION ================= -->
     <section class="section" id="group-chat">
       <div class="container">
         <div class="section-head">
           <span class="section-num">05 // CỘNG ĐỒNG &amp; BẢNG TIN</span>
           <h2 class="section-title">Nhóm Chat Phòng 404 &amp; Confession Trường</h2>
           <p class="section-lead">
-            Đăng nhập bằng tài khoản cá nhân để trò chuyện trực tiếp cùng người chơi khác ngay trong khung Messenger đêm Noel, hoặc xem tin đồn sinh viên trước khi vào GGAI.
+            Mỗi người tạo một tài khoản riêng, tùy chỉnh Avatar và tên hiển thị để nhắn tin đồng bộ trực tiếp trong nhóm Phòng 404.
           </p>
         </div>
 
         <div class="community-layout">
-          <!-- KHUNG ĐIỆN THOẠI NHÓM CHAT THẬT (FIREBASE AUTH + FIRESTORE) -->
           <div class="phone-chat-shell">
             <div class="phone-topbar">
               <div>
@@ -495,7 +493,7 @@
               <span class="conn-badge" id="chat-conn-badge">ĐANG KẾT NỐI...</span>
             </div>
 
-            <!-- Giao diện Đăng nhập / Đăng ký bằng Tên tài khoản & Mật khẩu -->
+            <!-- Đăng nhập / Tạo tài khoản -->
             <div class="chat-auth-box" id="chat-auth-panel">
               <div class="auth-tabs">
                 <button type="button" class="pill-btn is-active" id="tab-login">Đăng nhập</button>
@@ -504,13 +502,13 @@
 
               <form id="chat-auth-form" class="auth-form" onsubmit="return false;">
                 <label class="field">
-                  <span>Tên tài khoản (viết liền không dấu)</span>
+                  <span>Tên tài khoản (chữ không dấu, số, _ hoặc -)</span>
                   <input type="text" id="auth-user" placeholder="VD: khanh_an404" autocomplete="username" maxlength="24" required />
                 </label>
 
                 <label class="field">
-                  <span>Mật khẩu (tối thiểu 6 ký tự)</span>
-                  <input type="password" id="auth-pass" placeholder="Nhập mật khẩu..." autocomplete="current-password" minlength="6" required />
+                  <span>Mật khẩu (tối thiểu 4 ký tự)</span>
+                  <input type="password" id="auth-pass" placeholder="Nhập mật khẩu..." autocomplete="current-password" minlength="4" required />
                 </label>
 
                 <div class="auth-register-fields" id="auth-register-fields" hidden>
@@ -537,11 +535,65 @@
               </form>
             </div>
 
-            <!-- Giao diện Phòng Chat thời gian thực khi đã đăng nhập -->
+            <!-- Phòng chat + Ngăn kéo Đổi Avatar / Hồ sơ -->
             <div class="chat-room-box" id="chat-room-panel" hidden>
               <div class="chat-user-bar">
-                <span id="chat-me-label">Đang đăng nhập: ...</span>
-                <button type="button" class="hud-btn" id="btn-logout">Đăng xuất</button>
+                <div class="chat-me-wrap">
+                  <div class="chat-me-avatar" id="chat-me-avatar"></div>
+                  <div class="chat-me-meta">
+                    <strong id="chat-me-label">...</strong>
+                    <small id="chat-me-sub">@username</small>
+                  </div>
+                </div>
+                <div class="chat-bar-btns">
+                  <button type="button" class="hud-btn" id="btn-toggle-profile" aria-expanded="false">🖼️ Đổi Avatar</button>
+                  <button type="button" class="hud-btn" id="btn-logout">Đăng xuất</button>
+                </div>
+              </div>
+
+              <!-- Ngăn kéo chỉnh Avatar & Tên hiển thị -->
+              <div class="chat-profile-drawer" id="chat-profile-drawer" hidden>
+                <div class="profile-preview-row">
+                  <div class="avatar-preview-lg" id="prof-avatar-preview"></div>
+                  <div class="profile-preview-text">
+                    <span class="mono-tag">HỒ SƠ ĐỒNG BỘ FIREBASE</span>
+                    <p>Chọn ảnh từ máy hoặc dán link ảnh để hiện cạnh mọi tin nhắn của bạn.</p>
+                  </div>
+                </div>
+
+                <div class="profile-form-grid">
+                  <label class="field">
+                    <span>Link ảnh Avatar (hoặc chọn từ máy bên dưới)</span>
+                    <input type="text" id="prof-avatar-url" placeholder="https://... hoặc tự điền khi chọn ảnh" />
+                  </label>
+
+                  <div class="profile-upload-row">
+                    <input type="file" id="prof-avatar-file" accept="image/*" hidden />
+                    <label for="prof-avatar-file" class="btn-ghost btn-sm file-pick-label">📁 Chọn ảnh từ máy</label>
+                    <button type="button" class="btn-ghost btn-sm" id="btn-clear-avatar">Dùng chữ cái mặc định</button>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <label class="field">
+                      <span>Tên hiển thị</span>
+                      <input type="text" id="prof-display" placeholder="Tên mới..." maxlength="28" />
+                    </label>
+                    <label class="field">
+                      <span>Vai trò / Khu ở</span>
+                      <select id="prof-badge">
+                        <option value="Phòng 404">Phòng 404</option>
+                        <option value="Tòa Nam">Tòa Nam</option>
+                        <option value="Cánh 405–410">Cánh 405–410</option>
+                        <option value="Khách ghé KTX">Khách ghé KTX</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <div class="profile-actions">
+                    <button type="button" class="btn-primary btn-sm" id="btn-save-profile">💾 Lưu Avatar &amp; Tên</button>
+                    <button type="button" class="btn-ghost btn-sm" id="btn-close-profile">Đóng</button>
+                  </div>
+                </div>
               </div>
 
               <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
@@ -553,7 +605,6 @@
             </div>
           </div>
 
-          <!-- CỘT PHẢI: CONFESSION BỀ MẶT + LỆNH GGAI -->
           <div class="community-side">
             <div class="cfs-stack" id="cfs-list"></div>
 
@@ -770,12 +821,10 @@
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"
     onerror="this.onerror=null;this.src='https://unpkg.com/three@0.147.0/build/three.min.js';"></script>
 
-  <!-- Firebase Compat SDK (Auth + Firestore) cho Nhóm Chat thật -->
+  <!-- Firebase Realtime Database (Không cần Authentication) -->
   <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
-  <!-- Các module JS tách riêng rõ ràng -->
   <script defer src="js/config.js"></script>
   <script defer src="js/data.js"></script>
   <script defer src="js/audio.js"></script>
